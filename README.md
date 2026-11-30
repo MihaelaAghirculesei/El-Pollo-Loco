@@ -312,6 +312,7 @@ npm run build      # copies the deployable file set into dist/ (cross-platform)
 ├── eslint.config.mjs          ESLint 10 flat config
 ├── build.mjs                  static-copy build → dist/ (cross-platform)
 ├── package.json               scripts + dev dependencies (ESLint, puppeteer-core)
+├── LICENSE / NOTICE           MIT licence + third-party asset notice
 ├── js/
 │   ├── game.js                entry point (ES module): bootstrap, input, UI wiring
 │   └── audio.js               AudioManager: paths, pooling, mute, buttons
