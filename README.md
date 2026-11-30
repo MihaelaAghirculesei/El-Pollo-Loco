@@ -162,7 +162,7 @@ pool of pre-created `Audio` elements to avoid restart latency. The mute setting 
 | Styling | Hand-written CSS (`style.css`, `impressum.css`), self-hosted fonts |
 | Persistence | `localStorage` for the mute setting |
 | Tooling | ESLint 10 (flat config), `node:test` (unit + `puppeteer-core` smoke test), npm scripts |
-| CI | GitHub Actions — lint, unit tests, e2e smoke test and build on every push and pull request |
+| CI | GitHub Actions — lint, unit tests, e2e smoke test and build on every push and pull request; Dependabot for monthly dependency and action updates |
 | Hosting | Cloudflare Pages with a `_headers` config |
 
 No frameworks, bundlers or transpilers are used.
@@ -309,6 +309,7 @@ npm run build      # copies the deployable file set into dist/ (cross-platform)
 ├── robots.txt / sitemap.xml   search engine crawling
 ├── _headers                   Cloudflare Pages security & cache headers
 ├── .github/workflows/ci.yml   GitHub Actions: lint, test, e2e, build
+├── .github/dependabot.yml     monthly grouped dependency + action updates
 ├── eslint.config.mjs          ESLint 10 flat config
 ├── build.mjs                  static-copy build → dist/ (cross-platform)
 ├── package.json               scripts + dev dependencies (ESLint, puppeteer-core)
