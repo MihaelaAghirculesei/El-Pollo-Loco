@@ -93,9 +93,9 @@ only the platform: plain classes, `<canvas>` 2D drawing and `requestAnimationFra
 - **Deterministic teardown** — every interval and timeout is cleared when a round ends or the player restarts, so nothing runs behind the end screen.
 - **Security headers & CSP** shipped with the deployment (see [Security & Deployment](#security--deployment)).
 - **Lint-clean** against a custom ESLint 10 flat config; every class and function carries JSDoc.
-- **Unit-tested logic** — the collision, jump-validity, damage-cooldown and collectible helpers are covered by a `node:test` suite that loads the classic scripts into a VM sandbox, so it needs no browser, no build and no dependencies.
+- **Unit-tested logic** — the collision, jump-validity, damage-cooldown and collectible helpers, plus the game-clock scheduler, are covered by a `node:test` suite that loads the classic scripts into a VM sandbox, so it needs no browser, no build and no dependencies.
 - **Asset-integrity check** — a companion `node:test` case scans every local `src`/`href`/`url()` reference in the repo and fails if one points to a file that doesn't exist, catching a renamed or deleted asset before it ships.
-- **Browser smoke test** — a headless-Chromium check (`node:test` + `puppeteer-core`, driving the system Chrome/Edge) serves the repo, presses **Play**, and asserts the canvas actually paints with no console errors.
+- **Browser smoke test** — a headless-Chromium check (`node:test` + `puppeteer-core`, driving the system Chrome/Edge) serves the repo, presses **Play**, asserts the canvas actually paints and that entities move at their expected game-clock speed, with no console errors.
 
 ---
 
@@ -275,14 +275,17 @@ npm run build      # copies the deployable file set into dist/ (cross-platform)
   `levels/**` and `fonts/**` as browser scripts, marks `js/game.js` and
   `models/world.class.js` as ES modules, `test/**` as CommonJS Node, and `test/e2e/**` as
   CommonJS with browser globals too.
-- **`npm test`** runs `test/**/*.test.js` on Node's built-in runner (Node 18+). The suite
-  loads a classic script (`models/game-utils.class.js`) into a `node:vm` context and
-  exercises its pure helpers — collision boxes, jump validation, damage cooldowns,
-  collectible pickup — with no DOM and no change to the game source.
+- **`npm test`** runs `test/**/*.test.js` on Node's built-in runner (Node 18+). The suites
+  load classic scripts into a `node:vm` context with no DOM and no change to the game
+  source: `game-utils.test.js` covers the pure helpers (collision boxes, jump validation,
+  damage cooldowns, collectible pickup), `game-clock.test.js` covers the scheduler
+  (cadence across uneven frames, ordering, cancellation, reset), and
+  `link-integrity.test.js` checks that every local asset reference resolves.
 - **`npm run test:e2e`** serves the repo from a throwaway Node server and drives the
   system Chrome/Edge with `puppeteer-core` (no bundled browser download): it loads the
-  page, presses **Play**, waits for the canvas to actually paint, and fails on any console
-  error. Set `CHROME_PATH` if the browser isn't found automatically.
+  page, presses **Play**, waits for the canvas to actually paint, checks that clouds,
+  chickens and the character move on the game clock, and fails on any console error or
+  failed request. Set `CHROME_PATH` if the browser isn't found automatically.
 - **`npm run build`** (`build.mjs`) copies the deployable file set into `dist/` with
   `node:fs` `cp`, so it runs on any OS. Cloudflare Pages serves the repo root directly —
   this is only for local or CI packaging.
